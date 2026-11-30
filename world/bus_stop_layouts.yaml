@@ -1,0 +1,211 @@
+# People at the base game's standalone bus shelters (plan world-shelter-people). Hand-reviewed: drafted by
+# tools/draft_shelter_layouts.py (review PNGs), read by tools/bus_stop_people.py, which adds these locators to the
+# base models in overrides/.
+#
+# models.<model path>:
+#   fingerprint: the base model's geometry when it was reviewed (Pmg.geometry_fingerprint). A game update that
+#                changes it fails the build: draft and review that model again.
+#   variants:    every variant of the model -> the part that carries its people. A part's locators only show while
+#                the part is visible, so each part listed here must be visible in exactly the variants mapped to it.
+#   parts.<part>: the locators. pos is model space (m, y up); yaw in degrees about +y (0 = facing -z). hookup is one
+#                of the nbst_* mover hookups in world/units/unit/hookup/mover_hookup.nbst.sii: man/wom, s(it) or
+#                i(dle), then ns (dry, day and night), ds (dry day), dr (rainy day) or nr (rainy night).
+#                Per shelter: 5 people by dry day, 2 by dry night, 3 by rainy day, 1 by rainy night.
+#   notes:       what the review should look at (from the draft).
+# Reviewed on ETS2 1.62.3.3 (2026-11-30): 11 models, 14 layouts.
+models:
+  model2/building/bus_stops/bus_stop_01_de.pmg:
+    fingerprint: ebae07fcc9d41320b94c576f1fec9ce1624e216957f26bf8df62f0e7207f0dc0
+    variants: {default: part1, var2: part1, var3: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.116, 0.202, -0.25], yaw: 0.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.484, 0.202, -0.25], yaw: 0.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [1.434, 0.0, -0.25], yaw: 0.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [0.184, 0.0, -1.025], yaw: 0.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.516, 0.0, -1.025], yaw: 0.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.116, 0.202, -0.25], yaw: 0.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.484, 0.202, -0.25], yaw: 0.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [1.434, 0.0, -0.25], yaw: 0.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.116, 0.202, -0.25], yaw: 0.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_07_poc.pmg:
+    fingerprint: 0bdeca836fd7865c19a9b9595212d9f53e0ade9218e804d138c13e448a914c9b
+    variants: {variant1: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.918, 0.067, 0.914], yaw: 0.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [-0.318, 0.067, 0.914], yaw: 0.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.618, 0.0, 0.164], yaw: 0.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [0.082, 0.0, 0.164], yaw: 0.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.782, 0.0, -0.236], yaw: 0.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.918, 0.067, 0.914], yaw: 0.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [-0.318, 0.067, 0.914], yaw: 0.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-0.618, 0.0, 0.164], yaw: 0.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.918, 0.067, 0.914], yaw: 0.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_02_poc.pmg:
+    fingerprint: 232fe607cda37c5bb0aba101dfafe4c91393f7162a29e5919bedf0d7ce3b0afd
+    variants: {adv_1: part1, adv_2: part1, adv_3: part1, adv_1_fi: part1, adv_2_fi: part1, adv_1_no: part1, adv_2_no: part1, adv_1_se: part1, adv_2_se: part1, adv_1_is: part1, adv_2_is: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [0.001, 0.12, -0.587], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [-0.599, 0.12, -0.587], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [0.601, 0.12, -0.587], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [1.526, 0.0, -0.587], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-1.524, 0.0, -0.587], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [0.001, 0.12, -0.587], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [-0.599, 0.12, -0.587], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [0.601, 0.12, -0.587], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [0.001, 0.12, -0.587], yaw: 180.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_01_nl_lux.pmg:
+    fingerprint: 5e642c3ef1451fa1f437fee1ce63e970b0e06d7539c432a0f095b69e51daa8e5
+    variants: {thick_frame: part1, thin_frame: part3}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.3, 0.088, -0.351], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.3, 0.088, -0.351], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-1.15, 0.0, -0.351], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-0.0, 0.0, 0.374], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.7, 0.0, 0.374], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.3, 0.088, -0.351], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.3, 0.088, -0.351], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-1.15, 0.0, -0.351], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.3, 0.088, -0.351], yaw: 180.0}
+      part3:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.278, 0.088, -0.355], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.322, 0.088, -0.355], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.022, 0.0, 0.37], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-0.678, 0.0, 0.37], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.722, 0.0, 0.37], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.278, 0.088, -0.355], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.322, 0.088, -0.355], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [0.022, 0.0, 0.37], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.278, 0.088, -0.355], yaw: 180.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_01_gr.pmg:
+    fingerprint: e10109e23569575feacacb3cf0634768134446444d4bc15f4e91c8a36297022d
+    variants: {empty: part2, full: part4, half: part5}
+    parts:
+      part2:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.548, 0.115, -0.216], yaw: -179.8}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.052, 0.115, -0.218], yaw: -179.8}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.852, 0.0, -0.221], yaw: -179.8}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-1.349, 0.0, -0.213], yaw: -179.8}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.245, 0.0, 0.585], yaw: -179.8}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.548, 0.115, -0.216], yaw: -179.8}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.052, 0.115, -0.218], yaw: -179.8}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [0.852, 0.0, -0.221], yaw: -179.8}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.548, 0.115, -0.216], yaw: -179.8}
+      part4:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.558, 0.115, -0.211], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.042, 0.115, -0.211], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-1.358, 0.0, -0.211], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-0.258, 0.0, 0.589], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.958, 0.0, 0.589], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.558, 0.115, -0.211], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.042, 0.115, -0.211], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-1.358, 0.0, -0.211], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.558, 0.115, -0.211], yaw: 180.0}
+      part5:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.558, 0.115, -0.218], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.042, 0.115, -0.218], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.842, 0.0, -0.218], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-1.358, 0.0, -0.218], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.258, 0.0, 0.582], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.558, 0.115, -0.218], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.042, 0.115, -0.218], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [0.842, 0.0, -0.218], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.558, 0.115, -0.218], yaw: 180.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_02_fi_balt.pmg:
+    fingerprint: ad0e696a0267294d56e8dfa1150d98f769b4de85b0d385992f6b2f0656d44195
+    variants: {default: vis}
+    parts:
+      vis:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-1.705, 0.008, -0.378], yaw: -90.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.495, 0.136, -0.579], yaw: 179.9}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [-1.705, 0.008, 0.222], yaw: -90.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_sds, pos: [1.095, 0.136, -0.578], yaw: 179.9}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-1.055, 0.011, -0.078], yaw: -90.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-1.705, 0.008, -0.378], yaw: -90.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.495, 0.136, -0.579], yaw: 179.9}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-1.705, 0.008, 0.222], yaw: -90.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-1.705, 0.008, -0.378], yaw: -90.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_03_ibe.pmg:
+    fingerprint: 355a59309d793999a0d8b34a81252bed0242f508ea06651e558a413c18cf3652
+    variants: {default: part1, es1: part1, es2: part1, pt1: part1, pt2: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.364, -0.001, 0.355], yaw: 0.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.236, -0.001, 0.355], yaw: 0.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.064, 0.0, -0.32], yaw: 0.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-0.764, 0.0, -0.32], yaw: 0.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.636, 0.0, -0.32], yaw: 0.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.364, -0.001, 0.355], yaw: 0.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.236, -0.001, 0.355], yaw: 0.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-0.064, 0.0, -0.32], yaw: 0.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.364, -0.001, 0.355], yaw: 0.0}
+    notes: []
+  model2/building/bus_stops/bus_tram_stop_01_at.pmg:
+    fingerprint: b47441675b92d70a191c1e2882fbe622c59d05eaf89af803fba8f2bbceffce18
+    variants: {default: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.31, 0.089, 0.277], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.29, 0.089, 0.277], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [-0.91, 0.089, 0.277], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_sds, pos: [0.89, 0.089, 0.277], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [1.865, 0.0, 0.277], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.31, 0.089, 0.277], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.29, 0.089, 0.277], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.91, 0.089, 0.277], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.31, 0.089, 0.277], yaw: 180.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_04_ibe.pmg:
+    fingerprint: 9d3a78d505b89d8768ef7c3686cc75dc794ae138e69b00e73427ea167a7bcf64
+    variants: {es_01_ibe: vis, es_02_ibe: vis, pt_01_ibe: vis, pt_02_ibe: vis}
+    parts:
+      vis:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.693, -0.014, 0.554], yaw: 0.3}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [-0.093, -0.014, 0.551], yaw: 0.3}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.397, 0.0, -0.273], yaw: 0.3}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-1.097, 0.0, -0.269], yaw: 0.3}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [0.303, 0.0, -0.276], yaw: 0.3}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.693, -0.014, 0.554], yaw: 0.3}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [-0.093, -0.014, 0.551], yaw: 0.3}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-0.397, 0.0, -0.273], yaw: 0.3}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.693, -0.014, 0.554], yaw: 0.3}
+    notes: []
+  model2/building/bus_stops/bus_stop_01_tr_blke.pmg:
+    fingerprint: e5506830620588a592c37bdf3d66e58b343dd23feaf92b165536db8bf9b6a541
+    variants: {default: vis}
+    parts:
+      vis:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-0.008, 0.093, 0.626], yaw: 0.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [-0.608, 0.093, 0.626], yaw: 0.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [0.592, 0.093, 0.626], yaw: 0.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-0.008, 0.0, -0.099], yaw: 0.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.708, 0.0, -0.099], yaw: 0.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.008, 0.093, 0.626], yaw: 0.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [-0.608, 0.093, 0.626], yaw: 0.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [0.592, 0.093, 0.626], yaw: 0.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-0.008, 0.093, 0.626], yaw: 0.0}
+    notes: []
+  model2/building/bus_stops/bus_stop_01_poc.pmg:
+    fingerprint: 5d6dcd28a250c9e03e4b8f2b39697f63ea67291e44bd159b845ec002594240d0
+    variants: {variant1: part1}
+    parts:
+      part1:
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-1.575, 0.063, -0.75], yaw: 180.0}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.975, 0.063, -0.75], yaw: 180.0}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [-0.975, 0.063, -0.75], yaw: 180.0}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_sds, pos: [1.575, 0.063, -0.75], yaw: 180.0}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [-1.275, 0.0, -0.075], yaw: 180.0}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-1.575, 0.063, -0.75], yaw: 180.0}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.975, 0.063, -0.75], yaw: 180.0}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-0.975, 0.063, -0.75], yaw: 180.0}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-1.575, 0.063, -0.75], yaw: 180.0}
+    notes: []
