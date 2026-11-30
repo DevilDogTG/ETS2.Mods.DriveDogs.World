@@ -9,21 +9,32 @@ same path. Base geometry, materials (.pmd) and existing locators stay as they ar
 groups and hookups, parked bus, lamp: new files, unit names unchanged) are copied as they are to world/units/.
 Decisions: plan world-bus-stop-people.
 
-Outputs: overrides/<path>.pmg for each of the mod's models (git-ignored: regenerate with this tool), world/units/<path>
-for each of its .sii files (committed), and the manifest world/bus_stop_people.tsv (base and mod sha256, locators
-added per part or "new file", output sha256).
+It also gives the base game's standalone bus shelters people of their own (plan world-shelter-people): the
+hand-reviewed world/bus_stop_layouts.yaml (drafted by tools/draft_shelter_layouts.py) lists, per shelter model, the
+locators to add to the part that is visible in each group of the model's variants. They use the mod's `nbst_*`
+mover hookups. Each entry records the model's geometry fingerprint and its variant -> part map: a game update that
+changes either is an error, and that model's layout needs a new draft and review.
 
-usage: python tools/bus_stop_people.py [--check]
+Outputs: overrides/<path>.pmg for each of the mod's models and each layout's shelter (git-ignored: regenerate with
+this tool), world/units/<path> for each of the mod's .sii files (committed), and the manifest world/bus_stop_people.tsv
+(base sha256; the mod's sha256, or for a layout `layout:` + the sha256 of its entry; locators added per part or
+"new file"; output sha256).
+
+usage: python tools/bus_stop_people.py [--check] [--coverage]
   --check: rebuild the models in memory and fail if the manifest or the overrides on disk are out of date.
+  --coverage: also list the base game's shelter models (model2/building/bus_stops/) that have no layout yet.
 After a game update: extract the new base, bump base_game.version, rerun this tool. A model or part the base no
-longer has is an error.
+longer has is an error, and so is a shelter whose geometry or variants changed since its layout was reviewed.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
+import math
 import pathlib
+import re
+import struct
 import sys
 
 import yaml
@@ -31,14 +42,17 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = pathlib.Path.home() / ".agent-brains/profiles/scs-mod-developer/skills/megapack/scripts"
 sys.path.insert(0, str(SKILL))
-from megapack import base_dir as base_ref_dir, reference_root, repo_game, ref_fetch, ref_path  # noqa: E402
-from pmg import Locator, Pmg  # noqa: E402
+from megapack import base_dir as base_ref_dir, reference_root, repo_game, ref_fetch, ref_list, ref_path  # noqa: E402
+from pmg import Locator, Pmg, token  # noqa: E402
 
 MOD_ID, MOD_VERSION = "2893480838", "1.00"   # <reference root>/workshop/<id>/<version>/ (extract-reference)
 MANIFEST = ROOT / "world" / "bus_stop_people.tsv"
 OVERRIDES = ROOT / "overrides"
 UNITS = ROOT / "world" / "units"             # shared with tools/harvest_brands.py (def/vehicle/); paths from the manifest
-MODEL_DIRS = ("prefab/", "prefab2/")         # where the mod's models live; stale outputs are looked for here only
+LAYOUTS = ROOT / "world" / "bus_stop_layouts.yaml"
+HOOKUPS = UNITS / "unit" / "hookup" / "mover_hookup.nbst.sii"
+SHELTERS = "model2/building/bus_stops/"
+MODEL_DIRS = ("prefab/", "prefab2/", SHELTERS)   # where the outputs live; stale ones are looked for here only
 
 
 def sha(data: bytes) -> str:
@@ -65,6 +79,53 @@ class Inputs:
                                   delimiter="\t"):
                 if row and not row[0].startswith("#") and row[0] != "path":
                     self.shipped[row[0].lower()] = s["id"]
+
+
+def pmd_variants(data: bytes, parts: list[str]) -> dict[str, list[str]]:
+    """Visible parts per variant, from a .pmd (format 4): variant -> part names whose `visible` attribute is set."""
+    (ver, _nmat, _nlook, _npiece, nvar, npart, nattr, vsize, _mblk, _o_look, o_var, o_pattr, o_aval, o_attr,
+     _o_mat, _o_mdat) = struct.unpack_from("<16I", data, 0)
+    if ver != 4 or npart != len(parts):
+        raise ValueError(f"pmd version {ver} / {npart} parts, expected 4 / {len(parts)}")
+    names = [token(struct.unpack_from("<Q", data, o_var + 8 * i)[0]) for i in range(nvar)]
+    ranges = [struct.unpack_from("<2I", data, o_pattr + 8 * i) for i in range(npart)]
+    attrs = [(token(struct.unpack_from("<Q", data, o_attr + 16 * i)[0]),) + struct.unpack_from("<2I", data, o_attr + 16 * i + 8)
+             for i in range(nattr)]
+    out = {}
+    for v, name in enumerate(names):
+        out[name] = [parts[p] for p, (a, b) in enumerate(ranges)
+                     if any(attrs[k][0] == "visible" and struct.unpack_from("<I", data, o_aval + v * vsize + attrs[k][2])[0]
+                            for k in range(a, b))]
+    return out
+
+
+def layout_locators(rel: str, entry: dict, pm: Pmg, pmd: bytes, hookups: set[str]) -> dict[str, list[Locator]]:
+    """The locators a reviewed layout adds, per part, after checking that it still fits the base model."""
+    redo = f"rerun tools/draft_shelter_layouts.py on it, review, and update {LAYOUTS.relative_to(ROOT).as_posix()}"
+    if pm.geometry_fingerprint() != entry["fingerprint"]:
+        sys.exit(f"{rel}: the base model's geometry changed since its layout was reviewed — {redo}")
+    vis = pmd_variants(pmd, [p[0] for p in pm.parts])
+    want = entry["variants"]
+    if set(vis) != set(want):
+        sys.exit(f"{rel}: its variants are now {sorted(vis)}, the layout has {sorted(want)} — {redo}")
+    for part in entry["parts"]:
+        shown = sorted(v for v in vis if part in vis[v])
+        if shown != sorted(v for v in want if want[v] == part):
+            sys.exit(f"{rel}: part {part} is visible in {shown}, not in the layout's variants for it — {redo}")
+    have = {l.name for l in pm.locators}
+    out: dict[str, list[Locator]] = {}
+    for part, locs in entry["parts"].items():
+        seen: set[str] = set()
+        for l in locs:
+            if l["hookup"] not in hookups:
+                sys.exit(f"{rel} {part} {l['name']}: hookup {l['hookup']} is not in {HOOKUPS.relative_to(ROOT).as_posix()}")
+            if l["name"] in seen or l["name"] in have:
+                sys.exit(f"{rel} {part}: locator name {l['name']} is used twice")
+            seen.add(l["name"])
+            half = math.radians(l["yaw"]) / 2   # about +y; a person with no rotation faces -z
+            out.setdefault(part, []).append(Locator(l["name"], tuple(float(x) for x in l["pos"]), l["hookup"],
+                                                    rotation=(math.cos(half), 0.0, math.sin(half), 0.0)))
+    return out
 
 
 def dest(rel: str) -> pathlib.Path:
@@ -103,6 +164,27 @@ def build(i: Inputs) -> tuple[list[list[str]], dict[str, bytes], list[str]]:
                 added[part] = new
         outs[rel] = base.with_locators(added)   # raises if the base lacks a part
         rows.append([rel, sha(base_data), sha(mod_data), ";".join(f"{p}:{len(l)}" for p, l in sorted(added.items()))])
+
+    layouts = yaml.safe_load(LAYOUTS.read_text(encoding="utf-8"))["models"]
+    hookups = {h for line in HOOKUPS.read_text(encoding="utf-8").splitlines()
+               if (h := line.partition("mover_hookup :")[2].strip())}
+    ref_fetch(i.base, [r for rel in layouts for r in (rel, rel[:-4] + ".pmd")])
+    for rel, entry in sorted(layouts.items()):
+        if rel in outs or rel.lower() in i.shipped:
+            sys.exit(f"{rel} already comes from the mod or a source — carry its layout onto that file instead")
+        base_file = ref_path(i.base, rel)
+        if not base_file.is_file():
+            sys.exit(f"{rel}: the base game ({i.base.name}) has no such model any more")
+        base_data = base_file.read_bytes()
+        base = Pmg(base_data, f"base {rel}")
+        added = layout_locators(rel, entry, base, ref_path(i.base, rel[:-4] + ".pmd").read_bytes(), hookups)
+        outs[rel] = base.with_locators(added)
+        rows.append([rel, sha(base_data), "layout:" + sha(yaml.safe_dump(entry, sort_keys=True).encode("utf-8")),
+                     ";".join(f"{p}:{len(l)}" for p, l in sorted(added.items()))])
+    i.unlaid = [r for r in ref_list(i.base, SHELTERS, ".pmg")
+                if r not in layouts and not re.search(r"_lod\d\.pmg$", r)]   # LODs are not placed on their own
+    report.append(f"shelter layouts: {len(layouts)} of {len(layouts) + len(i.unlaid)} models in {SHELTERS} "
+                  f"(--coverage lists the rest)")
     return rows, outs, report
 
 
@@ -138,11 +220,15 @@ def stale(outs: dict[str, bytes]) -> list[pathlib.Path]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--coverage", action="store_true")
     args = ap.parse_args()
     i = Inputs()
     rows, outs, report = build(i)
     for r in report:
         print(r)
+    if args.coverage:
+        for r in i.unlaid:
+            print(f"no layout  {r}")
     models = [r for r in rows if r[0].endswith(".pmg")]
     total = sum(int(n) for r in models for n in (x.split(":")[1] for x in r[3].split(";") if x))
     print(f"{len(models)} models, {total} locators added; {len(rows) - len(models)} unit files")
