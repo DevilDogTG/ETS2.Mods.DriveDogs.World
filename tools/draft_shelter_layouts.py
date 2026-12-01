@@ -16,15 +16,21 @@ hand: seat top 0.60-0.65 m, people at y 0.21 = pavement, sitting and standing on
     (geometry above 2 m). Long axis by PCA, so turned benches work too;
   - front = the side without a back wall behind the seat; if the wall test cannot tell, the side towards the roof's
     centre. Undecided or conflicting cases are flagged for the review;
-  - sitting locator: on the seat's centre line, every 0.6 m, y = seat top - 0.40; standing locator: at the bench ends
-    on the bench line, then 0.55 m in front of the seat edge, on the floor, where nothing is within 0.25 m;
+  - sitting locator: on the seat's centre line, every 0.8 m (0.6 m overlapped in game), y = seat top - 0.40;
+  - standing locator, on the floor where nothing is within 0.25 m: on the bench line past the bench ends (inside the
+    shelter, then outside its side), then in rows 0.55 / 0.95 m in front of the seat, but never in front of a
+    sitter (dev.1 in game: standers there hid the sitters); any two people at least 0.8 m apart. Fewer free spots
+    than 5 -> fewer people, never squeezed;
   - a person with no rotation faces -z: yaw = atan2(-fx, -fz) for the front direction f;
   - per shelter: 5 people on a dry day (2 `ns` all day + 3 `ds` day only), the 2 `ns` at night, 3 `dr` on a rainy
     day and 1 `nr` on a rainy night, on 5 distinct spots (rain reuses the first spots). Men and women alternate.
 Locators only show while their part is visible, so each layout goes on a part visible in exactly the variants that
 share it (the model's .pmd says which parts each variant shows).
 
-usage: python tools/draft_shelter_layouts.py [MODEL ...] [--out DIR]
+A model already in world/bus_stop_layouts.yaml keeps its reviewed variant -> part map (--fresh ignores it): each
+part's people are drafted once, against the geometry of every variant that shares the part.
+
+usage: python tools/draft_shelter_layouts.py [MODEL ...] [--out DIR] [--fresh]
   MODEL: a model path such as model2/building/bus_stops/bus_stop_01_de.pmg, or a bare name in that folder.
   Default: the phase-1 shelters.
 """
@@ -58,13 +64,16 @@ SEAT_Y = (0.25, 0.95)
 SEAT_LEN, SEAT_DEPTH = 0.9, (0.2, 0.8)
 ROOF_Y = 2.0
 SIT_DROP = 0.40                 # seat top - sitting locator
-SEAT_PITCH = 0.6
+SEAT_PITCH = 0.8               # seated people need ~0.8 m; 0.6 m overlapped in game (dev.1)
 STAND_FRONT = 0.55              # floor sample for standing spots, from the seat's front edge
 STAND_ROWS = (0.55, 0.95)       # standing rows, from the seat's front edge (at most about 1 m: kerb)
 STAND_PITCH = 0.7               # spacing along a row
 STAND_ROW_EXTRA = 1.0           # rows reach this far past the bench ends
 STAND_END = 0.45                # standing spot on the bench line, past the bench end
-MIN_GAP = 0.6                   # between any two people
+STAND_OUT = (0.8, 1.6)          # further standing spots on the bench line beyond that (outside the shelter's side)
+SIT_CLEAR = 0.75                # no stander in front of a sitter closer than this along the bench,
+SIT_REACH = 1.5                 # ... up to this far in front of the sitter (further away hides nobody)
+MIN_GAP = 0.8                   # between any two people (0.6 m overlapped in game, dev.1)
 CLEAR_R, CLEAR_Y = 0.25, (0.15, 1.8)
 PLAN = [("ns", 0), ("ns", 1), ("ds", 2), ("ds", 3), ("ds", 4), ("dr", 0), ("dr", 1), ("dr", 2), ("nr", 0)]
 
@@ -262,12 +271,13 @@ def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
         b["f"] = f
         if note:
             notes.append(f"{b['part']} bench at ({b['c'][0]:.2f}, {b['c'][1]:.2f}): {note}")
-        n = max(1, int((b["len"] + 0.1) / SEAT_PITCH))      # 0.9-1.0 m: 1, 1.1-1.6 m: 2, 1.7-2.2 m: 3
+        n = max(1, int((b["len"] + 0.3) / SEAT_PITCH))      # end sitters 0.25 m in: <1.3 m: 1, 1.3-2.0 m: 2, 2.1-2.8 m: 3
         offs = sorted(((k - (n - 1) / 2) * SEAT_PITCH for k in range(n)), key=abs)
-        seats.append([{"sit": True, "xz": b["c"] + b["u"] * o, "y": b["top"] - SIT_DROP, "f": f, "part": b["part"]}
-                      for o in offs])
+        seats.append([{"sit": True, "xz": b["c"] + b["u"] * o, "y": b["top"] - SIT_DROP, "f": f, "u": b["u"],
+                       "part": b["part"]} for o in offs])
         ground = scene.ground(*(b["c"] + f * (b["depth"] / 2 + STAND_FRONT)))
-        cands = [(b["c"] + b["u"] * s * (b["len"] / 2 + STAND_END), True) for s in (1, -1)]
+        cands = [(b["c"] + b["u"] * s * (b["len"] / 2 + STAND_END + out), True)
+                 for out in (0.0,) + STAND_OUT for s in (1, -1)]
         reach = b["len"] / 2 + STAND_ROW_EXTRA
         for row in STAND_ROWS:
             cands += [(b["c"] + f * (b["depth"] / 2 + row) + b["u"] * k * STAND_PITCH, False)
@@ -276,12 +286,22 @@ def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
             if scene.clear(*xz, ground):
                 stands.append({"sit": False, "xz": xz, "y": ground, "f": f, "part": b["part"], "end": end,
                                "roof": scene.roofed(*xz), "d": float(np.linalg.norm(xz - b["c"]))})
+    sitters = [s for b in seats for s in b]
     order = []
     while any(seats):
         for s in seats:
             if s:
                 order.append(s.pop(0))
-    stands.sort(key=lambda s: (not s["roof"], not s["end"], s["d"]))
+
+    def blocks(s):                                    # in front of a sitter: within SIT_CLEAR along the bench
+        return any(-0.1 < (s["xz"] - t["xz"]) @ t["f"] < SIT_REACH and abs((s["xz"] - t["xz"]) @ t["u"]) < SIT_CLEAR
+                   for t in sitters)
+
+    def behind(s):                                    # behind a bench's back (outside the shelter's back wall)
+        return any((s["xz"] - b["c"]) @ b["f"] < -b["depth"] / 2 - 0.1 for b in benches)
+
+    stands = [s for s in stands if not blocks(s) and not behind(s)]
+    stands.sort(key=lambda s: (not s["roof"], s["roof"] and not s["end"], s["d"]))   # outside: nearest first
     for s in stands:                                  # keep people apart
         if all(np.linalg.norm(s["xz"] - o["xz"]) >= MIN_GAP for o in order):
             order.append(s)
@@ -364,13 +384,22 @@ def draw(path: pathlib.Path, title: str, scene: Scene, benches: list[dict], locs
 
 
 # ----------------------------------------------------------------------------------------------------------- main
-def draft(base: pathlib.Path, rel: str, out: pathlib.Path) -> dict:
+def draft(base: pathlib.Path, rel: str, out: pathlib.Path, reviewed_map: dict | None = None) -> dict:
     pm = Pmg(ref_path(base, rel).read_bytes(), rel)
     names = [p[0] for p in pm.parts]
     variants = pmd_variants(ref_path(base, rel[:-4] + ".pmd").read_bytes(), names)
     geo = part_triangles(pm)
-    layouts, notes_all = {}, []
-    for vname, vis in variants.items():
+    layouts = {}
+    reviewed = (reviewed_map or {}).get(rel)
+    if reviewed and set(reviewed) == set(variants):
+        # keep the reviewed variant -> part map; draft each part once, clear of every variant that shares it
+        groups: dict[str, list[str]] = {}
+        for v, part in reviewed.items():
+            groups.setdefault(part, []).append(v)
+        runs = [(vs, sorted({p for v in vs for p in variants[v]})) for vs in groups.values()]
+    else:
+        runs = [([v], vis) for v, vis in variants.items()]
+    for vnames, vis in runs:
         scene = Scene(geo, vis)
         benches = scene.benches()
         order, notes = spots(scene, benches)
@@ -378,14 +407,20 @@ def draft(base: pathlib.Path, rel: str, out: pathlib.Path) -> dict:
             notes.append("no seat found")
         locs = people(order)
         key = tuple((l["name"], l["hookup"], tuple(l["pos"]), l["yaw"]) for l in locs)
+        if len(vnames) > 1:                          # a reviewed group: never merged with another
+            key = (tuple(vnames), key)
         layouts.setdefault(key, {"variants": [], "locs": locs, "scene": scene, "benches": benches, "notes": notes})
-        layouts[key]["variants"].append(vname)
+        layouts[key]["variants"].extend(vnames)
     entry = {"fingerprint": pm.geometry_fingerprint(), "variants": {}, "parts": {}, "notes": []}
     stem = rel.rsplit("/", 1)[1][:-4]
     for k, lay in enumerate(layouts.values()):
         group = set(lay["variants"])
-        hosts = [p for p in names if not collision(p) and not p.startswith("_")
-                 and all(p in variants[v] for v in group) and not any(p in variants[v] for v in variants if v not in group)]
+        fixed = (reviewed_map or {}).get(rel, {}).get(lay["variants"][0])
+        if fixed and all((reviewed_map or {})[rel].get(v) == fixed for v in group):
+            hosts = [fixed]
+        else:
+            hosts = [p for p in names if not collision(p) and not p.startswith("_")
+                     and all(p in variants[v] for v in group) and not any(p in variants[v] for v in variants if v not in group)]
         bench_parts = {b["part"] for b in lay["benches"]}
         hosts.sort(key=lambda p: (p not in bench_parts, names.index(p)))
         tag = "+".join(lay["variants"])
@@ -422,6 +457,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("models", nargs="*")
     ap.add_argument("--out", type=pathlib.Path)
+    ap.add_argument("--fresh", action="store_true", help="ignore the committed variant -> part map")
     args = ap.parse_args()
     mp = yaml.safe_load((ROOT / "megapack.yaml").read_text(encoding="utf-8"))
     base = base_ref_dir(reference_root(repo_game(ROOT)), mp["base_game"]["version"])
@@ -429,9 +465,11 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     rels = [m if "/" in m else SHELTERS + m.removesuffix(".pmg") + ".pmg" for m in (args.models or PHASE1)]
     ref_fetch(base, rels + [r[:-4] + ".pmd" for r in rels])
+    committed = yaml.safe_load(LAYOUTS.read_text(encoding="utf-8"))["models"] if LAYOUTS.is_file() else {}
+    reviewed = {} if args.fresh else {k: v["variants"] for k, v in committed.items()}
     doc = {}
     for rel in rels:
-        e = draft(base, rel, out)
+        e = draft(base, rel, out, reviewed)
         doc[rel] = e
         n = sum(len(v) for v in e["parts"].values())
         print(f"{rel}: {n} locators on {sorted(e['parts'])}; {len(e['notes'])} note(s)")
