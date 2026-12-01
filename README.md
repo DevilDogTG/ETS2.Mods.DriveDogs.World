@@ -89,7 +89,7 @@ python tools/harvest_graphics.py     # graphics sources' game config -> world/gr
 python tools/harvest_brands.py       # Real companies & gas stations' names/paint jobs -> world/brands.yaml, world/units/
 python tools/night_climate.py        # rain mix + night and dawn/dusk rain limits -> world/climate.yaml
 python tools/rain_reflections.py     # puddle normal maps + reflection values -> overrides/ (after a clone too)
-python tools/bus_stop_people.py      # bus-stop models with Workshop 2893480838's people -> overrides/ (after a clone too)
+python tools/bus_stop_people.py      # bus-stop models with Workshop 2893480838's people, shelters with world/bus_stop_layouts.yaml's -> overrides/ (after a clone too)
 python tools/traffic_light_timing.py    # flashing-green timing on the standard traffic lights -> world/traffic_lights.yaml
 python tools/traffic_light_locators.py  # flashing-green locators on the timed traffic-light models -> overrides/ (after a clone too; after traffic_lights.yaml)
 python tools/sign_lods.py            # instanced base signs without their unused LODs -> world/signs.yaml

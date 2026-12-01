@@ -21,6 +21,10 @@ Asphalt-patch bump: Daniel's Random Events Mod by Daniel (his collision plates, 
 --------------------
 [green]Changelogs
 
+[orange]v1.9.0
+[normal]- People wait at the game's own roadside bus shelters too, not only at the few bus stations so far: the 11 most common shelters, over 1,000 of them across Europe (about half of all shelters on the map), get people sitting on the bench and standing beside it. Up to five by day, two at night, three in daytime rain and one on a rainy night
+- Everything else as in 1.8.1
+
 [orange]v1.8.1
 [normal]- Wet roads take Realistic Rain Reflections 1.5's new wheel tracks: on many roads in the Baltic states, the Balkans, France, Germany, Iberia and Italy, and some universal asphalt, the wet tracks are now several narrower streaks instead of two wide bands, without the hard line the old tracks had near one edge of the lane. Dry roads look as in 1.8.0
 - Everything else as in 1.8.0
