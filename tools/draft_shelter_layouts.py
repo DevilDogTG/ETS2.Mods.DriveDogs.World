@@ -19,8 +19,9 @@ hand: seat top 0.60-0.65 m, people at y 0.21 = pavement, sitting and standing on
   - sitting locator: on the seat's centre line, every 0.8 m (0.6 m overlapped in game), y = seat top - 0.40;
   - standing locator, on the floor where nothing is within 0.25 m: on the bench line past the bench ends (inside the
     shelter, then outside its side), then in rows 0.55 / 0.95 m in front of the seat, but never in front of a
-    sitter (dev.1 in game: standers there hid the sitters); any two people at least 0.8 m apart. Fewer free spots
-    than 5 -> fewer people, never squeezed;
+    sitter (dev.1 in game: standers there hid the sitters) and never hidden (nothing solid 0.35 / 0.7 m in front of
+    the spot; dev.2: a stander behind a side post); any two people at least 0.8 m apart. Fewer free spots than 5 ->
+    fewer people, never squeezed;
   - a person with no rotation faces -z: yaw = atan2(-fx, -fz) for the front direction f;
   - per shelter: 5 people on a dry day (2 `ns` all day + 3 `ds` day only), the 2 `ns` at night, 3 `dr` on a rainy
     day and 1 `nr` on a rainy night, on 5 distinct spots (rain reuses the first spots). Men and women alternate.
@@ -73,6 +74,7 @@ STAND_END = 0.45                # standing spot on the bench line, past the benc
 STAND_OUT = (0.8, 1.6)          # further standing spots on the bench line beyond that (outside the shelter's side)
 SIT_CLEAR = 0.75                # no stander in front of a sitter closer than this along the bench,
 SIT_REACH = 1.5                 # ... up to this far in front of the sitter (further away hides nobody)
+HIDE_CHECK = (0.35, 0.7)        # a standing spot needs these points in front of it free too (not behind a post)
 MIN_GAP = 0.8                   # between any two people (0.6 m overlapped in game, dev.1)
 CLEAR_R, CLEAR_Y = 0.25, (0.15, 1.8)
 PLAN = [("ns", 0), ("ns", 1), ("ds", 2), ("ds", 3), ("ds", 4), ("dr", 0), ("dr", 1), ("dr", 2), ("nr", 0)]
@@ -283,7 +285,8 @@ def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
             cands += [(b["c"] + f * (b["depth"] / 2 + row) + b["u"] * k * STAND_PITCH, False)
                       for k in range(-int(reach / STAND_PITCH), int(reach / STAND_PITCH) + 1)]
         for xz, end in cands:
-            if scene.clear(*xz, ground):
+            # free, and not hidden: nothing solid right in front of the spot (dev.2: a stander behind a side post)
+            if scene.clear(*xz, ground) and all(scene.clear(*(xz + f * d), ground) for d in HIDE_CHECK):
                 stands.append({"sit": False, "xz": xz, "y": ground, "f": f, "part": b["part"], "end": end,
                                "roof": scene.roofed(*xz), "d": float(np.linalg.norm(xz - b["c"]))})
     sitters = [s for b in seats for s in b]
