@@ -78,6 +78,16 @@ HIDE_CHECK = (0.35, 0.7)        # a standing spot needs these points in front of
 MIN_GAP = 0.8                   # between any two people (0.6 m overlapped in game, dev.1)
 CLEAR_R, CLEAR_Y = 0.25, (0.15, 1.8)
 HEAD_R, HEAD_Y = 0.05, (0.15, 0.8)   # a seat's centre line needs this free above its top (else it is no seat)
+SEAT_SLIDE = 0.05               # a seat too close to a base-game person slides along the bench in these steps
+# People the base game places itself at a model's placements (movers and static figures), model space (x, z), from
+# the 1.62 map scan. Ours keep MIN_GAP from every one (no overlap at any placement); standing in front of one is
+# a last choice. dev.4: two static women at Edirne sat on / stood in front of ours.
+AVOID = {
+    "bus_stop_01_tr_blke": [(1.15, -0.84), (0.31, 0.68), (-0.1, -0.81), (-0.8, -1.97), (3.43, -1.97), (0.39, -1.4),
+                            (2.29, -1.73), (-0.36, -1.11), (-1.94, -1.73), (0.15, 0.73), (-0.34, -1.65), (1.33, -1.27),
+                            (-0.15, -0.69), (-3.74, -0.44), (3.59, -1.67), (1.27, -0.95), (0.46, -0.82), (-0.66, -1.23),
+                            (3.57, -1.23)],
+}
 PLAN = [("ns", 0), ("ns", 1), ("ds", 2), ("ds", 3), ("ds", 4), ("dr", 0), ("dr", 1), ("dr", 2), ("nr", 0)]
 
 
@@ -283,9 +293,14 @@ def yaw_of(f: np.ndarray) -> float:
     return round(math.degrees(math.atan2(-f[0], -f[1])), 1) + 0.0   # no -0.0
 
 
-def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
-    """Seats (centre outwards, round-robin over benches), then standing spots (ends, then in front; roofed first)."""
+def spots(scene: Scene, benches: list[dict], avoid: list | None = None) -> tuple[list[dict], list[str]]:
+    """Seats (centre outwards, round-robin over benches), then standing spots (ends, then in front; roofed first).
+    `avoid`: base-game people (x, z) ours must keep MIN_GAP from; a seat slides along its bench to clear them."""
     notes, seats, stands = [], [], []
+    base = np.array(avoid or [], float).reshape(-1, 2)
+
+    def free(xz) -> bool:
+        return not len(base) or bool((np.linalg.norm(base - xz, axis=1) >= MIN_GAP).all())
     for b in benches:
         f, note = scene.front(b)
         b["f"] = f
@@ -293,8 +308,19 @@ def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
             notes.append(f"{b['part']} bench at ({b['c'][0]:.2f}, {b['c'][1]:.2f}): {note}")
         n = max(1, int((b["len"] + 0.3) / SEAT_PITCH))      # end sitters 0.25 m in: <1.3 m: 1, 1.3-2.0 m: 2, 2.1-2.8 m: 3
         offs = sorted(((k - (n - 1) / 2) * SEAT_PITCH for k in range(n)), key=abs)
+        lim = max(0.0, b["len"] / 2 - 0.25)
+        taken: list[float] = []
+        for o in offs:                                # slide off base-game people, else drop the seat
+            tries = sorted((o + s * SEAT_SLIDE * k for k in range(int(2 * lim / SEAT_SLIDE) + 1) for s in (1, -1)),
+                           key=lambda t: abs(t - o))
+            ok = next((t for t in tries if -lim - 1e-6 <= t <= lim + 1e-6 and free(b["c"] + b["u"] * t)
+                       and all(abs(t - q) >= SEAT_PITCH - 1e-6 for q in taken)), None)
+            if ok is None:
+                notes.append(f"{b['part']} bench: a seat dropped (base-game people)")
+            else:
+                taken.append(ok)
         seats.append([{"sit": True, "xz": b["c"] + b["u"] * o, "y": b["top"] - SIT_DROP, "f": f, "u": b["u"],
-                       "part": b["part"]} for o in offs])
+                       "part": b["part"]} for o in taken])
         ground = scene.ground(*(b["c"] + f * (b["depth"] / 2 + STAND_FRONT)))
         cands = [(b["c"] + b["u"] * s * (b["len"] / 2 + STAND_END + out), True)
                  for out in (0.0,) + STAND_OUT for s in (1, -1)]
@@ -321,8 +347,12 @@ def spots(scene: Scene, benches: list[dict]) -> tuple[list[dict], list[str]]:
     def behind(s):                                    # behind a bench's back (outside the shelter's back wall)
         return any((s["xz"] - b["c"]) @ b["f"] < -b["depth"] / 2 - 0.1 for b in benches)
 
-    stands = [s for s in stands if not blocks(s) and not behind(s)]
-    stands.sort(key=lambda s: (not s["roof"], s["roof"] and not s["end"], s["d"]))   # outside: nearest first
+    def stacked(s):                                   # standing behind a base-game person (last choice)
+        return any(-SIT_REACH < (s["xz"] - p) @ s["f"] < 0.1 and abs((s["xz"] - p) @ np.array([-s["f"][1], s["f"][0]]))
+                   < SIT_CLEAR for p in base)
+
+    stands = [s for s in stands if not blocks(s) and not behind(s) and free(s["xz"])]
+    stands.sort(key=lambda s: (stacked(s), not s["roof"], s["roof"] and not s["end"], s["d"]))   # outside: nearest first
     for s in stands:                                  # keep people apart
         if all(np.linalg.norm(s["xz"] - o["xz"]) >= MIN_GAP for o in order):
             order.append(s)
@@ -423,7 +453,7 @@ def draft(base: pathlib.Path, rel: str, out: pathlib.Path, reviewed_map: dict | 
     for vnames, vis in runs:
         scene = Scene(geo, vis)
         benches = scene.benches()
-        order, notes = spots(scene, benches)
+        order, notes = spots(scene, benches, AVOID.get(rel.rsplit("/", 1)[1][:-4]))
         if not benches:
             notes.append("no seat found")
         locs = people(order)
