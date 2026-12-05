@@ -16,6 +16,7 @@
 # Respaced 2026-12-01 after the 1.9.0-dev.1 in-game test: sitters 0.8 m apart (0.6 m overlapped), no stander
 # within 1.5 m in front of a sitter, any two people 0.8 m apart.
 # 2026-12-03 (dev.2 test): no standing spot hidden behind a post (01_tr_blke's bench-end stander moved).
+# 2026-12-05 (dev.3 test): a seat needs headroom (02_fi_balt's ad-panel frame is no bench: 2 sitters, not 3).
 models:
   model2/building/bus_stops/bus_stop_01_de.pmg:
     fingerprint: ebae07fcc9d41320b94c576f1fec9ce1624e216957f26bf8df62f0e7207f0dc0
@@ -127,15 +128,15 @@ models:
     variants: {default: vis}
     parts:
       vis:
-        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [-1.705, 0.008, -0.078], yaw: -90.0}
-        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [0.395, 0.136, -0.579], yaw: 179.9}
-        - {name: dds3_ds, hookup: mover_hookup.nbst_man_sds, pos: [1.195, 0.136, -0.578], yaw: 179.9}
-        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [-1.705, 0.011, 0.972], yaw: -90.0}
-        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [2.193, 0.011, 0.126], yaw: 179.9}
-        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [-1.705, 0.008, -0.078], yaw: -90.0}
-        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [0.395, 0.136, -0.579], yaw: 179.9}
-        - {name: dds3_dr, hookup: mover_hookup.nbst_man_sdr, pos: [1.195, 0.136, -0.578], yaw: 179.9}
-        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [-1.705, 0.008, -0.078], yaw: -90.0}
+        - {name: dds1_ns, hookup: mover_hookup.nbst_man_sns, pos: [0.395, 0.136, -0.579], yaw: 179.9}
+        - {name: dds2_ns, hookup: mover_hookup.nbst_wom_sns, pos: [1.195, 0.136, -0.578], yaw: 179.9}
+        - {name: dds3_ds, hookup: mover_hookup.nbst_man_ids, pos: [-0.607, 0.011, 0.12], yaw: 179.9}
+        - {name: dds4_ds, hookup: mover_hookup.nbst_wom_ids, pos: [2.193, 0.011, 0.126], yaw: 179.9}
+        - {name: dds5_ds, hookup: mover_hookup.nbst_man_ids, pos: [2.795, 0.011, -0.574], yaw: 179.9}
+        - {name: dds1_dr, hookup: mover_hookup.nbst_man_sdr, pos: [0.395, 0.136, -0.579], yaw: 179.9}
+        - {name: dds2_dr, hookup: mover_hookup.nbst_wom_sdr, pos: [1.195, 0.136, -0.578], yaw: 179.9}
+        - {name: dds3_dr, hookup: mover_hookup.nbst_man_idr, pos: [-0.607, 0.011, 0.12], yaw: 179.9}
+        - {name: dds1_nr, hookup: mover_hookup.nbst_man_snr, pos: [0.395, 0.136, -0.579], yaw: 179.9}
     notes: []
   model2/building/bus_stops/bus_stop_03_ibe.pmg:
     fingerprint: 355a59309d793999a0d8b34a81252bed0242f508ea06651e558a413c18cf3652

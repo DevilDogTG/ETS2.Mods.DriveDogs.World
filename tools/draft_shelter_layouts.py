@@ -77,6 +77,7 @@ SIT_REACH = 1.5                 # ... up to this far in front of the sitter (fur
 HIDE_CHECK = (0.35, 0.7)        # a standing spot needs these points in front of it free too (not behind a post)
 MIN_GAP = 0.8                   # between any two people (0.6 m overlapped in game, dev.1)
 CLEAR_R, CLEAR_Y = 0.25, (0.15, 1.8)
+HEAD_R, HEAD_Y = 0.05, (0.15, 0.8)   # a seat's centre line needs this free above its top (else it is no seat)
 PLAN = [("ns", 0), ("ns", 1), ("ds", 2), ("ds", 3), ("ds", 4), ("dr", 0), ("dr", 1), ("dr", 2), ("nr", 0)]
 
 
@@ -165,6 +166,21 @@ class Scene:
         cand = (ys.max(axis=1) > lo) & (ys.min(axis=1) < hi)
         return not near_tris(self.obst[cand], x, z, CLEAR_R).any()
 
+    def headroom(self, c: np.ndarray, u: np.ndarray, v: np.ndarray, length: float, depth: float, top: float) -> bool:
+        """A seat has room to sit: along one half of its depth (front or back: a backrest may lean over the other),
+        most of the line is free of geometry HEAD_Y above its top (dev.3: an ad panel's bottom frame passed as a
+        bench, the panel standing right on it)."""
+        lo, hi = top + HEAD_Y[0], top + HEAD_Y[1]
+        ys = self.obst[:, :, 1]
+        tris = self.obst[(ys.max(axis=1) > lo) & (ys.min(axis=1) < hi)]
+        offs = np.linspace(-0.3, 0.3, 7) * length
+        for side in (1, -1):
+            line = c + v * side * depth / 4
+            hit = sum(bool(near_tris(tris, *(line + u * o), HEAD_R).any()) for o in offs)
+            if hit <= len(offs) // 2:
+                return True
+        return False
+
     def ground(self, x: float, z: float) -> float:
         """Top of the highest upward surface below seat height at (x, z); 0 when there is none."""
         up = (self.nrms[:, 1] > 0.9) & (self.ymax < SEAT_Y[0])
@@ -228,6 +244,8 @@ class Scene:
                     continue
                 ctr = ctr + u * (pu.max() + pu.min()) / 2 + v * (pv.max() + pv.min()) / 2
                 if not self.roofed(*ctr):
+                    continue
+                if not self.headroom(ctr, u, v, length, depth, float(np.median(top[ci[:, 0], ci[:, 1]]))):
                     continue
                 owner = Counter(own[ci[:, 0], ci[:, 1]].tolist()).most_common(1)[0][0]
                 found.append({"c": ctr, "u": u, "v": v, "len": float(length), "depth": float(depth),
