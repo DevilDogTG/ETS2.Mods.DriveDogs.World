@@ -4,7 +4,7 @@ ETS2 mod for the world around the road, built as a local **megapack** with the `
 `scs-mod-developer` agent profile. This repo holds only configuration and tools. The mod is built from the
 extracted base game, subscribed Workshop items and one local archive. It is never redistributed.
 
-Current content (v1.8.1, ETS2 1.62.1.0, checked on 1.62.3.3):
+Current content (v1.9.0, ETS2 1.62.1.0, checked on 1.62.3.3):
 
 - **Graphics** from Juninho944 (Weather_3.9, Asphalt_improved, grass_4.0_lite, tree_improved_4k), DIOX (Beautiful
   Nature), Darkcaptain (Realistic Rain) and DBM (Vegetation, Terrain Textures, Road Textures, Guard Rails 4K, World &
@@ -23,7 +23,8 @@ Current content (v1.8.1, ETS2 1.62.1.0, checked on 1.62.3.3):
   by day and at dawn/dusk so the road ahead stays in sight, a brighter view in dawn and dusk rain so the headlights
   show, and a fixed date (27 September) for natural day and night.
 - **People at bus stops** from d-luX's Busy Bus Stations: its people, parked bus and lamp placed on the 1.62
-  bus-stop models (not its 2022 copies of them).
+  bus-stop models (not its 2022 copies of them); its people also wait at the 11 most common roadside shelters
+  (1,081 of 2,098 on the map), laid out per shelter in `world/bus_stop_layouts.yaml`.
 - **Trains**: Realistic Train Lengths and Cip's Real Train Sounds, rebuilt on the 1.62 game files.
 - **From Sound Fixes Pack** (picked lines, `harvest_edits.py`): the garage-door sound (played from Sound Fixes
   Pack itself, which loads below World), its locomotive headlights, and its extra Class 252 locomotives for Spain
