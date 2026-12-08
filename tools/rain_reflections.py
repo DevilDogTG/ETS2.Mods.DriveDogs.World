@@ -63,7 +63,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = pathlib.Path.home() / ".agent-brains/profiles/scs-mod-developer/skills/megapack/scripts"
 sys.path.insert(0, str(SKILL))
-from megapack import base_dir as base_ref_dir, reference_root, repo_game, ref_path  # noqa: E402
+from megapack import base_dir as base_ref_dir, reference_root, repo_game, ref_path, ref_texts  # noqa: E402
 
 RRR_ID, RRR_VERSION = "rain-reflections", "1.5"   # <reference root>/local/<id>/<version>/, the unzipped .scs
 MANIFEST = ROOT / "world" / "rain_reflections.tsv"
@@ -297,8 +297,9 @@ def wet_junctions(m: Merge, road_colours: set[str], blends: dict, values: dict, 
     layers the flat map, the effect `.tsnmapcalc`). Merged into `values` (RRR's carried values stay)."""
     effects, cands = set(), []
     for top in ("automat", "umatlib"):
-        for p in sorted((m.base / top).rglob("*.mat")):
-            t = p.read_text(encoding="utf-8", errors="ignore")
+        # one cached read of the ~74k base .mat files (megapack ref_texts; plan world-build-speed), not a cold walk
+        for _, p, data in sorted(ref_texts(m.base, top, [".mat"]), key=lambda e: e[1]):
+            t = data.decode("utf-8", errors="ignore").replace("\r\n", "\n").replace("\r", "\n")  # = read_text
             e = re.search(r'^\s*effect\s*:\s*"([^"]+)"', t, re.M)
             if e:
                 effects.add(e.group(1))
