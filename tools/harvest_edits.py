@@ -40,7 +40,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = pathlib.Path.home() / ".agent-brains/profiles/scs-mod-developer/skills/megapack/scripts"
 sys.path.insert(0, str(SKILL))
-from megapack import base_dir as base_ref_dir, reference_root, repo_game  # noqa: E402
+from megapack import base_dir as base_ref_dir, reference_root, ref_texts, repo_game  # noqa: E402
 from siiedit import SiiFile  # noqa: E402
 
 OUT = ROOT / "world" / "edits.yaml"
@@ -144,10 +144,11 @@ def inline(root: pathlib.Path, path: pathlib.Path, errors: list[str]) -> str:
 def base_catalog(base: pathlib.Path) -> set[str]:
     """Names a trailer_chains token may use: traffic_trailer units and traffic_trailer_type short names."""
     names = set()
-    for p in (base / "def" / "vehicle").rglob("*"):
-        if p.suffix not in SII_SUFFIXES:
+    # one cached read of the ~100k base files (megapack ref_texts; plan world-build-speed), not a cold walk
+    for _, p, data in ref_texts(base, "def/vehicle", SII_SUFFIXES):
+        if p.suffix not in SII_SUFFIXES:   # ref_texts matches suffixes case-insensitively; keep the exact match
             continue
-        text = p.read_text(encoding="utf-8", errors="replace")
+        text = data.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")  # = read_text
         names.update(re.findall(r"^\s*traffic_trailer\s*:\s*([\w.]+)", text, re.M))
         names.update(re.findall(r"^\s*traffic_trailer_type\s*:\s*traffic\.trailer_type\.([\w.]+)", text, re.M))
     return names
