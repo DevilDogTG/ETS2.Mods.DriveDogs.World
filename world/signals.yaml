@@ -1,0 +1,689 @@
+# Hand-kept. Traffic-light (signal) timing: edits of the base game's def/world/semaphore_profile.sii, 64
+# `tr_sem_prof.*` profiles (green/amber/red `interval[]`, phase offsets `cycle[]`, night `sleep_time_*`).
+# World owns every traffic-light file (ADR-0011, "one game file, one owner"): timing here, flash timing in
+# world/traffic_lights.yaml, lenses from the tl-lenses source.
+#
+# Carried unchanged from DriveDogs AI Traffic Pack 1.8.0 (traffic/edits.yaml, its ADR-0005 "Traffic lights take RTD's
+# timings"): Real Traffic Density 1.60.a (cip) timings on base 1.62 (maintainer, 2026-12-11: keep the ETS2 decision,
+# no new tuning). Until AI Traffic drops its copy (its next build after World 1.10.0) both packs ship the same values;
+# AI Traffic loads above World, so nothing changes in game meanwhile.
+def/world/semaphore_profile.sii:
+  tr_sem_prof.2ph:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[]:
+      - '0.0'
+      - '22.0'
+  tr_sem_prof.2phm:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[]:
+      - '22.0'
+      - '0.0'
+  tr_sem_prof.3ph:
+    set:
+      interval[]:
+      - (16.0, 3.0, 45.0, 1.0)
+      cycle[]:
+      - '0.0'
+      - '22.0'
+      - '44.0'
+  # New in 1.62: 2ph / 3ph with the AI stop line 5 m ahead of the prefab; same timings as their parents.
+  tr_sem_prof.2ph5o:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[]:
+      - '0.0'
+      - '22.0'
+  tr_sem_prof.3ph5o:
+    set:
+      interval[]:
+      - (16.0, 3.0, 45.0, 1.0)
+      cycle[]:
+      - '0.0'
+      - '22.0'
+      - '44.0'
+  tr_sem_prof.cr_1x1:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+  tr_sem_prof.cr_2x2_np:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+  tr_sem_prof.cr_2x2_gntry:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[9]: '30.0'
+      cycle[11]: '30.0'
+      cycle[13]: '30.0'
+      cycle[15]: '30.0'
+      cycle[17]: '30.0'
+  tr_sem_prof.cr_2x2_alt:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[0]: '0.0'
+      cycle[1]: '30.0'
+      cycle[2]: '0.0'
+      cycle[3]: '30.0'
+  tr_sem_prof.cr_2x1:
+    set:
+      interval[]: []
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      interval: '4'
+      interval[0]: (16.0, 3.0, 32.0, 1.0)
+      interval[1]: (24.0, 3.0, 24.0, 1.0)
+      interval[2]: (16.0, 3.0, 32.0, 1.0)
+      interval[3]: (24.0, 3.0, 24.0, 1.0)
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_turn:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (33.0, 3.0, 23.0, 1.0)
+      interval[2]: (10.0, 3.0, 46.0, 1.0)
+      interval[3]: (15.0, 3.0, 41.0, 1.0)
+      interval[4]: (15.0, 3.0, 41.0, 1.0)
+      interval[5]: (33.0, 3.0, 23.0, 1.0)
+      interval[6]: (15.0, 3.0, 41.0, 1.0)
+      interval[7]: (10.0, 3.0, 46.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2_turn:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (33.0, 3.0, 23.0, 1.0)
+      interval[2]: (10.0, 3.0, 46.0, 1.0)
+      interval[3]: (15.0, 3.0, 41.0, 1.0)
+      interval[4]: (15.0, 3.0, 41.0, 1.0)
+      interval[5]: (33.0, 3.0, 23.0, 1.0)
+      interval[6]: (15.0, 3.0, 41.0, 1.0)
+      interval[7]: (10.0, 3.0, 46.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x1t:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1tx1:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.temporary:
+    set:
+      interval[]:
+      - (30.0, 3.0, 56.0, 1.0)
+      cycle[]:
+      - '45.0'
+      - '0.0'
+  tr_sem_prof.temporary.france:
+    set:
+      interval[]:
+      - (30.0, 3.0, 56.0, 1.0)
+      cycle[]:
+      - '45.0'
+      - '0.0'
+  tr_sem_prof.cr_1x1.netherlands:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 0.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2.netherlands:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 0.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+  tr_sem_prof.cr_2x1.netherlands:
+    set:
+      interval[]: []
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      interval: '4'
+      interval[0]: (16.0, 3.0, 32.0, 0.0)
+      interval[1]: (24.0, 3.0, 24.0, 0.0)
+      interval[2]: (16.0, 3.0, 32.0, 0.0)
+      interval[3]: (24.0, 3.0, 24.0, 0.0)
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2.netherlands:
+    set:
+      interval[]:
+      - (16.0, 4.0, 24.0, 0.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x1.germany:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2.germany:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+  tr_sem_prof.cr_2x1.germany:
+    set:
+      interval[]: []
+      cycle: '8'
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      interval: '8'
+      interval[0]: (16.0, 3.0, 32.0, 1.0)
+      interval[1]: (24.0, 3.0, 24.0, 1.0)
+      interval[2]: (16.0, 3.0, 32.0, 1.0)
+      interval[3]: (24.0, 3.0, 24.0, 1.0)
+      interval[4]: (16.0, 3.0, 32.0, 1.0)
+      interval[5]: (24.0, 3.0, 24.0, 1.0)
+      interval[6]: (16.0, 3.0, 32.0, 1.0)
+      interval[7]: (24.0, 3.0, 24.0, 1.0)
+      cycle[7]: '30.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2.germany:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1.switzerland:
+    set:
+      interval: '8'
+      interval[0]: (16.0, 3.0, 32.0, 1.0)
+      interval[1]: (24.0, 3.0, 24.0, 1.0)
+      interval[2]: (16.0, 3.0, 32.0, 1.0)
+      interval[3]: (24.0, 3.0, 24.0, 1.0)
+      interval[4]: (16.0, 3.0, 32.0, 1.0)
+      interval[5]: (24.0, 3.0, 24.0, 1.0)
+      interval[6]: (16.0, 3.0, 32.0, 1.0)
+      interval[7]: (24.0, 3.0, 24.0, 1.0)
+      cycle: '8'
+      cycle[0]: '0.0'
+      cycle[1]: '30.0'
+      cycle[2]: '0.0'
+      cycle[3]: '30.0'
+      cycle[4]: '0.0'
+      cycle[5]: '30.0'
+      cycle[6]: '0.0'
+      cycle[7]: '30.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2.sweden:
+    set:
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1.denmark:
+    set:
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1.sweden:
+    set:
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.single:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.single_l:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.city:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+  tr_sem_prof.hw22xcity22:
+    set:
+      interval[0]: (15.0, 3.0, 44.0, 1.0)
+      interval[1]: (36.0, 3.0, 23.0, 1.0)
+      interval[2]: (15.0, 3.0, 44.0, 1.0)
+      interval[3]: (15.0, 3.0, 44.0, 1.0)
+      interval[4]: (15.0, 3.0, 44.0, 1.0)
+      interval[5]: (15.0, 3.0, 44.0, 1.0)
+      interval[6]: (15.0, 3.0, 44.0, 1.0)
+      interval[7]: (36.0, 3.0, 23.0, 1.0)
+  tr_sem_prof.cr_1x1.latvia:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x1_v4:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[0]: '22.0'
+      cycle[2]: '22.0'
+      cycle[4]: '22.0'
+      cycle[6]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2.latvia:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x2_tram:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1.latvia:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[8]: '22.0'
+      cycle[9]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_v5:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[8]: '22.0'
+      cycle[9]: '22.0'
+      cycle[10]: '22.0'
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_tram:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_low:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      cycle[11]: '22.0'
+      cycle[13]: '22.0'
+      cycle[15]: '22.0'
+      cycle[17]: '22.0'
+      cycle[19]: '22.0'
+      cycle[21]: '22.0'
+      cycle[23]: '22.0'
+      cycle[24]: '22.0'
+  tr_sem_prof.cr_2x2.latvia:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[10]: '30.0'
+      cycle[12]: '30.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2_tram:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[10]: '30.0'
+      cycle[12]: '30.0'
+      sleep_time_end: '270'
+  tr_sem_prof.rnd_bern:
+    set:
+      cycle[0]: '22.0'
+      cycle[1]: '22.0'
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2_tr_g:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[10]: '22.0'
+      cycle[12]: '22.0'
+      cycle[14]: '22.0'
+      cycle[16]: '22.0'
+      cycle[18]: '22.0'
+      cycle[21]: '22.0'
+      cycle[23]: '22.0'
+      cycle[25]: '22.0'
+      cycle[27]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x2_tramb:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[10]: '22.0'
+      cycle[12]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_t1x1t:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (33.0, 3.0, 23.0, 1.0)
+      interval[2]: (10.0, 3.0, 46.0, 1.0)
+      interval[3]: (15.0, 3.0, 41.0, 1.0)
+      interval[4]: (15.0, 3.0, 41.0, 1.0)
+      interval[5]: (33.0, 3.0, 23.0, 1.0)
+      interval[6]: (15.0, 3.0, 41.0, 1.0)
+      interval[7]: (10.0, 3.0, 46.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_t1xt1t:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (33.0, 3.0, 23.0, 1.0)
+      interval[2]: (10.0, 3.0, 46.0, 1.0)
+      interval[3]: (33.0, 3.0, 23.0, 1.0)
+      interval[4]: (15.0, 3.0, 41.0, 1.0)
+      interval[5]: (15.0, 3.0, 41.0, 1.0)
+      interval[6]: (33.0, 3.0, 23.0, 1.0)
+      interval[7]: (10.0, 3.0, 46.0, 1.0)
+      interval[8]: (33.0, 3.0, 23.0, 1.0)
+      interval[9]: (15.0, 3.0, 41.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_t1x1:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (15.0, 3.0, 41.0, 1.0)
+      interval[2]: (15.0, 3.0, 41.0, 1.0)
+      interval[3]: (15.0, 3.0, 41.0, 1.0)
+      interval[4]: (10.0, 3.0, 46.0, 1.0)
+      interval[5]: (10.0, 3.0, 46.0, 1.0)
+      interval[6]: (15.0, 3.0, 41.0, 1.0)
+      interval[7]: (15.0, 3.0, 41.0, 1.0)
+      interval[8]: (15.0, 3.0, 41.0, 1.0)
+      interval[9]: (15.0, 3.0, 41.0, 1.0)
+      interval[10]: (10.0, 3.0, 46.0, 1.0)
+      interval[11]: (10.0, 3.0, 46.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_1x1_gr:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      cycle[11]: '22.0'
+      cycle[13]: '22.0'
+      cycle[15]: '22.0'
+      cycle[17]: '22.0'
+      cycle[19]: '22.0'
+      cycle[21]: '22.0'
+      cycle[23]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_gr:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      cycle[11]: '22.0'
+      cycle[13]: '22.0'
+      cycle[15]: '22.0'
+      cycle[17]: '22.0'
+      cycle[19]: '22.0'
+      cycle[21]: '22.0'
+      cycle[23]: '22.0'
+      cycle[25]: '22.0'
+      cycle[27]: '22.0'
+  tr_sem_prof.cr_2x1_grs:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+  tr_sem_prof.cr_2x2_gr:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[9]: '30.0'
+      cycle[11]: '30.0'
+      cycle[13]: '30.0'
+      cycle[15]: '30.0'
+      cycle[17]: '30.0'
+      cycle[19]: '30.0'
+      cycle[21]: '30.0'
+      cycle[23]: '30.0'
+      cycle[25]: '30.0'
+      cycle[27]: '30.0'
+      cycle[29]: '30.0'
+      cycle[31]: '30.0'
+  tr_sem_prof.cr_t1xt1:
+    set:
+      interval[0]: (15.0, 3.0, 59.0, 1.0)
+      interval[1]: (15.0, 3.0, 59.0, 1.0)
+      interval[2]: (15.0, 3.0, 59.0, 1.0)
+      interval[3]: (15.0, 3.0, 59.0, 1.0)
+      interval[4]: (10.0, 3.0, 64.0, 1.0)
+      interval[5]: (10.0, 3.0, 64.0, 1.0)
+      interval[6]: (10.0, 3.0, 64.0, 1.0)
+      interval[7]: (10.0, 3.0, 64.0, 1.0)
+      interval[8]: (15.0, 3.0, 59.0, 1.0)
+      interval[9]: (15.0, 3.0, 59.0, 1.0)
+      interval[10]: (15.0, 3.0, 59.0, 1.0)
+      interval[11]: (15.0, 3.0, 59.0, 1.0)
+      interval[12]: (10.0, 3.0, 64.0, 1.0)
+      interval[13]: (10.0, 3.0, 64.0, 1.0)
+      interval[14]: (10.0, 3.0, 64.0, 1.0)
+      interval[15]: (10.0, 3.0, 64.0, 1.0)
+      interval[16]: (10.0, 3.0, 64.0, 1.0)
+      interval[17]: (10.0, 3.0, 64.0, 1.0)
+      interval[18]: (10.0, 3.0, 64.0, 1.0)
+      interval[19]: (10.0, 3.0, 64.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_t1xr1:
+    set:
+      interval[0]: (15.0, 3.0, 41.0, 1.0)
+      interval[1]: (10.0, 3.0, 46.0, 1.0)
+      interval[2]: (15.0, 3.0, 41.0, 1.0)
+      interval[3]: (10.0, 3.0, 46.0, 1.0)
+      interval[4]: (10.0, 3.0, 46.0, 1.0)
+      interval[5]: (10.0, 3.0, 46.0, 1.0)
+      interval[6]: (15.0, 3.0, 41.0, 1.0)
+      interval[7]: (10.0, 3.0, 46.0, 1.0)
+      interval[8]: (15.0, 3.0, 41.0, 1.0)
+      interval[9]: (10.0, 3.0, 46.0, 1.0)
+      interval[10]: (10.0, 3.0, 46.0, 1.0)
+      interval[11]: (10.0, 3.0, 46.0, 1.0)
+      interval[12]: (10.0, 3.0, 46.0, 1.0)
+      interval[13]: (10.0, 3.0, 46.0, 1.0)
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_round:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[2]: '79.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+  tr_sem_prof.cr_2x2.austria:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+  tr_sem_prof.cr_2x2_hang:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[9]: '30.0'
+      cycle[11]: '30.0'
+      cycle[13]: '30.0'
+      cycle[15]: '30.0'
+      cycle[17]: '30.0'
+      cycle[19]: '30.0'
+      cycle[21]: '30.0'
+      cycle[23]: '30.0'
+  tr_sem_prof.cr_2x2_hang.austria:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[9]: '30.0'
+      cycle[11]: '30.0'
+      cycle[13]: '30.0'
+      cycle[15]: '30.0'
+      cycle[17]: '30.0'
+      cycle[19]: '30.0'
+      cycle[21]: '30.0'
+      cycle[23]: '30.0'
+  tr_sem_prof.cr_1x2.austria:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1.austria:
+    set:
+      interval[]: []
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      interval: '8'
+      interval[0]: (16.0, 3.0, 32.0, 1.0)
+      interval[1]: (24.0, 3.0, 24.0, 1.0)
+      interval[2]: (16.0, 3.0, 32.0, 1.0)
+      interval[3]: (24.0, 3.0, 24.0, 1.0)
+      interval[4]: (16.0, 3.0, 32.0, 1.0)
+      interval[5]: (24.0, 3.0, 24.0, 1.0)
+      interval[6]: (16.0, 3.0, 32.0, 1.0)
+      interval[7]: (24.0, 3.0, 24.0, 1.0)
+      sleep_time_start: '1410'
+      sleep_time_end: '270'
+  tr_sem_prof.cr_2x1_gntry:
+    set:
+      interval[]:
+      - (16.0, 3.0, 24.0, 1.0)
+      cycle[1]: '22.0'
+      cycle[3]: '22.0'
+      cycle[5]: '22.0'
+      cycle[7]: '22.0'
+      cycle[9]: '22.0'
+      cycle[11]: '22.0'
+      cycle[13]: '22.0'
+      cycle[15]: '22.0'
+      cycle[17]: '22.0'
+  tr_sem_prof.cr_2x2_tr_l:
+    set:
+      interval[]:
+      - (24.0, 3.0, 32.0, 1.0)
+      cycle[1]: '30.0'
+      cycle[3]: '30.0'
+      cycle[5]: '30.0'
+      cycle[7]: '30.0'
+      cycle[10]: '30.0'
+      cycle[12]: '30.0'
+      sleep_time_end: '270'

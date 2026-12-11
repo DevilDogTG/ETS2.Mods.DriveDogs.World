@@ -35,6 +35,9 @@ Current content (v1.9.0, ETS2 1.62.1.0, checked on 1.62.3.3):
   needs whole copies of `semaphore_model*.sii`, which World already ships. Night sleep mode keeps its blinking yellow.
 - **Traffic-light lenses** from sasha19990309's Different lenses of traffic lights: country lens textures (their
   textures only; the glow stays the game's or Better Flares').
+- **Signal timing**: Real Traffic Density's green/amber/red times and phase offsets on all 64 traffic-light profiles
+  (`world/signals.yaml`), as DriveDogs AI Traffic Pack shipped them up to 1.8.0. World owns every traffic-light file
+  (ADR-0011).
 - **Bumpy asphalt patches** from Daniel's Random Events Mod (Daniel,
   [forum](https://forum.scssoft.com/viewtopic.php?t=265242)): the game's three asphalt-patch decals get his
   collision plates, invisible and lowered to 10 mm (6.5 mm on the thin patch), so the wheels feel a light step on
