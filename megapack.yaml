@@ -41,6 +41,7 @@ base_edits:
     - world/environment.yaml             # day/night date and storm chance (hand-written)
     - world/brands.yaml                  # company names, trailer paint jobs (tools/harvest_brands.py)
     - world/traffic_lights.yaml          # flashing-green timing (tools/traffic_light_timing.py)
+    - world/signals.yaml                 # signal timing, 64 semaphore profiles (hand-kept; from AI Traffic 1.8.0, ADR-0011)
     - world/signs.yaml                   # instanced signs without their unused LODs (tools/sign_lods.py)
     - world/sign_frames.yaml             # base sign frames scaled to the winning texture (tools/sign_frames.py)
   units: world/units                     # new def files (tools/harvest_brands.py)
