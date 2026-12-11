@@ -80,9 +80,11 @@ Requires Python 3.10+ with the megapack skill's `scripts/requirements.txt`, Pill
 `PATH`, the base game extracted at the version in `megapack.yaml`, every Workshop source in `sources.yaml` and reference
 in `megapack.yaml` extracted (`extract-reference`, category `workshop`, at the listed version; Sound Fixes Pack with
 `--package sound`), and Realistic Rain Reflections Standalone v1.5
-(Grimes, not on the Workshop) unzipped to `<extracted root>/local/rain-reflections/1.5/`. Build with megapack 0.14
-or later: older versions leave out of the archive every image whose texture definition (`.tobj`) is the base game's,
-among them four of the blended road normal maps (`megapack check` reports `base-game .tobj added` for them).
+(Grimes, not on the Workshop) unzipped to `<extracted root>/local/rain-reflections/1.5/`. Build with megapack 0.22
+or later: `harvest_edits.py` and `rain_reflections.py` read the base game's text files through its `ref_texts` (cached
+under the host's `cache_root` when one is set), and versions before 0.14 leave out of the archive every image whose
+texture definition (`.tobj`) is the base game's, among them four of the blended road normal maps (`megapack check`
+reports `base-game .tobj added` for them).
 
 ```bash
 python tools/harvest_edits.py        # trains, crossing sounds, Sound Fixes Pack picks -> world/edits.yaml (rerun when traffic_light_timing.py changes its files)
