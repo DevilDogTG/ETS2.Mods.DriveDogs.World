@@ -28,6 +28,15 @@
 2. **The move happens in order.** World ships the timing first (1.10.0). AI Traffic drops its copy in its next build
    after that and amends its ADR-0005. While both ship the file, the values are identical and AI Traffic loads above
    World, so nothing changes in game.
+3. **The parked bus at bus stations stays in World** (maintainer, 2026-12-11). The rule sends parked vehicles to AI
+   Traffic, but `unit/hookup/parked_vehicle.nbst.sii` is World's own file with a hookup name only World uses
+   (`bus.nbst.physics.day`). No other mod ships that file, and the 23 bus-station models World carries (ADR-0003)
+   point at it. It is part of the bus-station dressing, like the people and the lamp. Moving it to AI Traffic would
+   break those models when World loads without AI Traffic. AI Traffic's edits to the base game's
+   `unit/hookup/parked_vehicle.sii` are a different file and stay AI Traffic's. The hookup now allows the vehicle
+   type `"bus"` instead of the two old models Busy Bus Stations named (`traffic.opalin`, `traffic.tourliner`). Alone,
+   World parks the game's three newer coaches. With AI Traffic loaded, the bus packs it adds to the bus type park
+   there too. Neither mod refers to the other.
 
 ## Consequences
 
@@ -36,3 +45,5 @@
   base profile gets no edit until one is added here. (The 1.62 `2ph`/`3ph` profiles already have theirs.)
 - AI Traffic keeps Real Traffic Density as a reference for its density work. World does not follow RTD's timing
   updates automatically: the timing is World's own now.
+- The parked bus can be any bus in the bus type, so a long, articulated or double-deck bus from a traffic pack could
+  stick out of a bus-station bay. If the playtest shows that, the hookup goes back to a named list of buses that fit.
