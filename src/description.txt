@@ -24,6 +24,7 @@ Asphalt-patch bump: Daniel's Random Events Mod by Daniel (his collision plates, 
 
 [orange]v1.10.0
 [normal]- Traffic-light timing (green, amber and red times on all 64 signal types) now comes with World: the same Real Traffic Density timings DriveDogs AI Traffic Pack has set until now, so nothing changes in game. AI Traffic stops setting it in its next version; World alone now gives these timings too
+- The bus parked at bus stations is now any of the game's traffic buses instead of two old models: the game's newer coaches, and with DriveDogs AI Traffic Pack loaded its buses too
 - Everything else as in 1.9.0
 
 [orange]v1.9.0

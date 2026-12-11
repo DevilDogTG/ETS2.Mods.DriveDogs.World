@@ -22,7 +22,8 @@ Current content (v1.9.0, ETS2 1.62.1.0, checked on 1.62.3.3):
 - **Weather and time**: a rain mix of mostly light and medium rain, lighter rain fog at night so headlights reach and
   by day and at dawn/dusk so the road ahead stays in sight, a brighter view in dawn and dusk rain so the headlights
   show, and a fixed date (27 September) for natural day and night.
-- **People at bus stops** from d-luX's Busy Bus Stations: its people, parked bus and lamp placed on the 1.62
+- **People at bus stops** from d-luX's Busy Bus Stations: its people, parked bus (any bus in the game's bus
+  type, so the traffic pack's buses too when it is loaded) and lamp placed on the 1.62
   bus-stop models (not its 2022 copies of them); its people also wait at the 11 most common roadside shelters
   (1,081 of 2,098 on the map), laid out per shelter in `world/bus_stop_layouts.yaml`.
 - **Trains**: Realistic Train Lengths and Cip's Real Train Sounds, rebuilt on the 1.62 game files.

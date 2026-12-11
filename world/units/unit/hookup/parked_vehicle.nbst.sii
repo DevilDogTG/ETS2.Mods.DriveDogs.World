@@ -6,7 +6,9 @@ SiiNunit
 		probability_day: 0.45
 		probability_night: 0.25
 
-	allowed_vehicle[]: "traffic.opalin"
-	allowed_vehicle[]: "traffic.tourliner"
+	# The bus vehicle type, not named models: the game's own coaches alone, plus the traffic pack's buses when
+	# DriveDogs AI Traffic Pack is loaded, with no reference between the two mods (ADR-0011). Busy Bus Stations
+	# named traffic.opalin and traffic.tourliner.
+	allowed_vehicle[]: "bus"
 	}	
 }
