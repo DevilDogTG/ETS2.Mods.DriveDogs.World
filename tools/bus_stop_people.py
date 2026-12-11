@@ -6,7 +6,8 @@ never merged. They are 2022 re-exports of 28 base-game models: they put back the
 some old geometry, and they drop 1.61's cutscene locators. Its 6 textures are the base game's images in the old
 encoding. So only its locators (people, a parked bus, a lamp) are carried, per part, onto the base model of the
 same path. Base geometry, materials (.pmd) and existing locators stay as they are. The mod's definitions (mover
-groups and hookups, parked bus, lamp: new files, unit names unchanged) are copied as they are to world/units/.
+groups and hookups, parked bus, lamp: new files, unit names unchanged) are copied to world/units/, as they are
+except the parked bus: its two named models become the vehicle type "bus" (ADR-0011, `retype_parked_bus`).
 Decisions: plan world-bus-stop-people.
 
 It also gives the base game's standalone bus shelters people of their own (plan world-shelter-people): the
@@ -57,6 +58,22 @@ MODEL_DIRS = ("prefab/", "prefab2/", SHELTERS)   # where the outputs live; stale
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+PARKED_BUS = "unit/hookup/parked_vehicle.nbst.sii"
+PARKED_BUS_MODELS = b'\tallowed_vehicle[]: "traffic.opalin"\n\tallowed_vehicle[]: "traffic.tourliner"\n'
+PARKED_BUS_TYPE = (
+    b"\t# The bus vehicle type, not named models: the game's own coaches alone, plus the traffic pack's buses when\n"
+    b"\t# DriveDogs AI Traffic Pack is loaded, with no reference between the two mods (ADR-0011). Busy Bus Stations\n"
+    b"\t# named traffic.opalin and traffic.tourliner.\n"
+    b'\tallowed_vehicle[]: "bus"\n')
+
+
+def retype_parked_bus(data: bytes) -> bytes:
+    """The mod's parked bus allows two old named models; World allows the whole bus vehicle type (ADR-0011)."""
+    if data.replace(b"\r\n", b"\n").count(PARKED_BUS_MODELS) != 1:
+        sys.exit(f"{PARKED_BUS}: the mod's allowed_vehicle lines changed — review retype_parked_bus")
+    return data.replace(b"\r\n", b"\n").replace(PARKED_BUS_MODELS, PARKED_BUS_TYPE)
 
 
 def same(a: Locator, b: Locator) -> bool:
@@ -141,8 +158,9 @@ def build(i: Inputs) -> tuple[list[list[str]], dict[str, bytes], list[str]]:
             continue
         if (i.base / rel).is_file() or rel.lower() in i.shipped:
             sys.exit(f"{rel} is a base or source file — carry the mod's units onto it as edits instead")
-        outs[rel] = f.read_bytes()
-        rows.append([rel, "", sha(outs[rel]), "new file"])
+        data = f.read_bytes()
+        outs[rel] = retype_parked_bus(data) if rel == PARKED_BUS else data
+        rows.append([rel, "", sha(data), "new file, bus type" if rel == PARKED_BUS else "new file"])
     pmgs = sorted(i.mod.rglob("*.pmg"))
     ref_fetch(i.base, [f.relative_to(i.mod).as_posix() for f in pmgs])   # base models are fetched on demand
     for f in pmgs:
