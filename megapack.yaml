@@ -35,7 +35,7 @@ base_game:
   version: "1.62"                       # base reference per minor version (Extracted/base/1.62); built on 1.62.1.0
 base_edits:
   edits:
-    - world/edits.yaml                   # trains + level crossings (tools/harvest_edits.py)
+    - world/edits.yaml                   # level-crossing and garage-door sounds (tools/harvest_edits.py)
     - world/graphics.yaml                # graphics sources' game config (tools/harvest_graphics.py)
     - world/climate.yaml                 # weather mix + night rain limits (tools/night_climate.py)
     - world/environment.yaml             # day/night date and storm chance (hand-written)
@@ -48,7 +48,6 @@ base_edits:
 
 # Mods whose edits world/ carries (never merged). `megapack updates` reports new versions.
 references:
-  - { id: train-lengths, name: Realistic Train Lengths, author: Femboy Enthusiast, workshop: 3209674677, version: "1.0" }
   # picked lines only (tools/harvest_edits.py SFP_PICKS: the garage-door sounds): World ships none of its files, so
   # SFP must load below World. `sound` is its 1.62 package (an archive; the default pick would be its downgrade info)
   - { id: sound-fixes-pack, name: Sound Fixes Pack, author: Drive Safely, workshop: 648591060, version: "26.80", package: sound }

@@ -17,9 +17,9 @@
 schema: 1
 
 sources:
-  # Sound assets only: FMOD banks and the generic train soundrefs (replacing vanilla's, and Sound Fixes Pack's
-  # when it loads below World). Cip's whole-file .sui/.sii copies are not merged; their edits are carried
-  # onto the current base game in world/edits.yaml.
+  # The level-crossing sound bank only. Cip's whole-file .sui/.sii copies are not merged; its crossing sounds[]
+  # are carried onto the current base game in world/edits.yaml. Its train sounds (sound/traffic/) are DriveDogs
+  # AI Traffic Pack's since World 1.11.0 (ADR-0001 amendment 2026-12-12).
   - id: cip-train-sounds
     name: Real Train Sounds ETS2
     author: Cip
@@ -29,6 +29,7 @@ sources:
     layer: 10
     exclude:
       - "def/*"
+      - "sound/traffic/*"                  # train sounds: AI Traffic's
 
   - id: juninho-grass
     name: grass_4.0_lite
