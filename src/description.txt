@@ -1,16 +1,14 @@
 [orange]{{display_name}}{{part_label}}
 
-[normal]The world around the road for ETS2 1.62: weather, rain, roads, grass, trees and water from Juninho944, DIOX, Realistic Rain and Kass, DBM's trees and grass, terrain, road surfaces, guard rails, rocks and walls, water and 4K road signs and markings, country traffic-light lenses and Real Traffic Density's traffic-light timing, and real company and gas station brands in one pack, with wet-road puddles, lightning and thunder, a realistic mix of light and heavy rain, a fixed late-September date for natural day and night, and a fix for poor headlight reach in night rain; asphalt patches the wheels feel as a light bump; lane lines that give a light thump, softer than the edge rumble; people waiting at bus stops; realistic train lengths and Cip's real train and level-crossing sounds; from Sound Fixes Pack its garage-door sound, locomotive headlights and extra Class 252 trains in Spain and Portugal. Game settings are built on the current game files, so what the game adds in updates keeps working.
-[red]Place ABOVE Sound Fixes Pack (needed: World plays its garage-door sound from it) and any other train sound or train length mod, and ABOVE Daniel's Random Events Mod if you load it on its own (keep it: World only lowers its asphalt-patch bump).
-[red]Do not load these, they are built in (disable them, including Workshop subscriptions): Weather_3.9, Asphalt_improved, grass_4.0_lite, tree_improved_4k (Juninho944), Beautiful Water, Beautiful Nature (DIOX), Realistic Rain, Realistic Rain Reflections, Realistic Rain & Water & Thunder Sounds (Kass), DBM Road Signs & Markings 4K, DBM Vegetation, DBM Terrain Textures, DBM Guard Rails 4K, DBM World & Buildings HD, DBM Water, DBM Road Textures, Real companies & gas stations, Busy Bus Stations, Realistic Train Lengths, Real Train Sounds ETS2, Different lenses of traffic lights.
+[normal]The world around the road for ETS2 1.62: weather, rain, roads, grass, trees and water from Juninho944, DIOX, Realistic Rain and Kass, DBM's trees and grass, terrain, road surfaces, guard rails, rocks and walls, water and 4K road signs and markings, country traffic-light lenses and Real Traffic Density's traffic-light timing, and real company and gas station brands in one pack, with wet-road puddles, lightning and thunder, a realistic mix of light and heavy rain, a fixed late-September date for natural day and night, and a fix for poor headlight reach in night rain; asphalt patches the wheels feel as a light bump; lane lines that give a light thump, softer than the edge rumble; people waiting at bus stops; Cip's real level-crossing sounds; from Sound Fixes Pack its garage-door sound. The trains (lengths, sounds, headlights) come with DriveDogs AI Traffic Pack. Game settings are built on the current game files, so what the game adds in updates keeps working.
+[red]Place ABOVE Sound Fixes Pack (needed: World plays its garage-door sound from it) and any other traffic-light or level-crossing mod, and ABOVE Daniel's Random Events Mod if you load it on its own (keep it: World only lowers its asphalt-patch bump).
+[red]Do not load these, they are built in (disable them, including Workshop subscriptions): Weather_3.9, Asphalt_improved, grass_4.0_lite, tree_improved_4k (Juninho944), Beautiful Water, Beautiful Nature (DIOX), Realistic Rain, Realistic Rain Reflections, Realistic Rain & Water & Thunder Sounds (Kass), DBM Road Signs & Markings 4K, DBM Vegetation, DBM Terrain Textures, DBM Guard Rails 4K, DBM World & Buildings HD, DBM Water, DBM Road Textures, Real companies & gas stations, Busy Bus Stations, Real Train Sounds ETS2, Different lenses of traffic lights.
 [red]Also disable any day/night or date mod (e.g. Workshop 1061306287): World sets the date.
 [red]Remove the DriveDogs: Better Flares Traffic Lights add-on: World now does everything it did (with or without Better Flares).
 --------------------
 [orange]Included sources:
 [normal]{{source_list}}
-Train speeds, power and weights: Sound Fixes Pack by Drive Safely (as carried by Realistic Train Lengths)
 Garage-door sound: Sound Fixes Pack by Drive Safely (played from Sound Fixes Pack itself, loaded below World)
-Locomotive headlights and the extra Class 252 locomotives in Spain and Portugal: Sound Fixes Pack by Drive Safely
 Wet-road puddles and surface reflections: Realistic Rain Reflections Standalone v1.5 by Grimes (blended into Asphalt_improved's roads)
 Traffic-light timing: Real Traffic Density by cip (as DriveDogs AI Traffic Pack carried it up to 1.8.0)
 Asphalt-patch bump: Daniel's Random Events Mod by Daniel (his collision plates, lowered, on the game's own patch models)
@@ -21,6 +19,12 @@ Asphalt-patch bump: Daniel's Random Events Mod by Daniel (his collision plates, 
 - Daniel's Random Events Mod: https://forum.scssoft.com/viewtopic.php?t=265242
 --------------------
 [green]Changelogs
+
+[orange]v1.11.0
+[normal]- The trains moved to DriveDogs AI Traffic Pack 1.9.0: train lengths, engine, wheel and horn sounds, warm locomotive headlights and the extra Class 252 trains in Spain and Portugal now come from AI Traffic, with the same files, so nothing changes with AI Traffic 1.9.0 or later loaded. Without it, trains are the game's own
+- World keeps the level-crossing sounds and the garage-door sound
+- Realistic Train Lengths is no longer on World's "do not load" list (it is AI Traffic's now); keep Real Train Sounds disabled
+- Everything else as in 1.10.0
 
 [orange]v1.10.0
 [normal]- Traffic-light timing (green, amber and red times on all 64 signal types) now comes with World: the same Real Traffic Density timings DriveDogs AI Traffic Pack has set until now, so nothing changes in game. AI Traffic stops setting it in its next version; World alone now gives these timings too

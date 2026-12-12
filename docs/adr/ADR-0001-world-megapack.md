@@ -4,6 +4,8 @@
 - Date: 2026-09-28
 - Amended: 2026-11-25 (1.8.0: decision 6 makes SFP a required companion below World; it supersedes "SFP is
   optional" in decision 2)
+- Amended: 2026-12-12 (1.11.0: the trains leave World for DriveDogs AI Traffic Pack; World keeps the level
+  crossings and the garage doors. See "Amendment 2026-12-12" at the end)
 
 ## Context
 
@@ -89,3 +91,24 @@
   layout stays the same.
 - Units only in newer game versions (e.g. 1.61's NL Flirt) get vanilla lengths until the harvest rules give
   them lengths of their own.
+
+## Amendment 2026-12-12 (1.11.0): the trains leave World
+
+- **Why.** The DriveDogs rule "one game file, one owner" (2026-12-11) gives everything that spawns, moves or parks
+  to AI Traffic, and the traffic lights, level crossings included, to World (ADR-0006, ADR-0011). DriveDogs AI
+  Traffic Pack 1.9.0 (2026-12-12) ships the trains: the 54 `def/vehicle/ai/*` train files and Cip's 15
+  `sound/traffic/*` files. Its copies are byte-identical to World 1.10.0's, so nothing changes in game when both
+  are loaded, and World can drop them in its next build (the order the rule sets: new owner first).
+- **What leaves World.** The train half of decisions 3, 4 and 6:
+  - Decision 3: Cip stays a source, but only for its level-crossing bank (`sound/world/crossing_cip.bank`);
+    `sound/traffic/*` is excluded.
+  - Decision 4: Realistic Train Lengths is no longer a reference. Its lengths and physics are AI Traffic's.
+  - Decision 6: the locomotive headlights pick and `SFP_NEW_UNITS` (Class 252 for Spain and Portugal) leave
+    `harvest_edits.py`; AI Traffic carries them.
+- **What stays.** Cip's `sounds[]` on the 32 level-crossing semaphore models, SFP's garage-door pick (decision 6:
+  SFP stays required below World), decision 5 (edits are generated) and the Class 334 glass material fix
+  (ADR-0004, a base material the static Iberia/UK model also uses). `world/edits.yaml` keeps 2 files, 32 units.
+- **Consequences.** World alone now runs the game's own trains: default lengths, the game's train sounds and
+  headlights, no extra Class 252. Players get the trains as before with AI Traffic 1.9.0 or later loaded. Real
+  Train Sounds stays on World's "do not load" list: its whole `semaphore_model` copies would hide World's traffic
+  lights. Realistic Train Lengths is AI Traffic's to list.

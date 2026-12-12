@@ -26,10 +26,11 @@ Current content (v1.10.0, ETS2 1.62.1.0, checked on 1.62.3.3):
   type, so the traffic pack's buses too when it is loaded) and lamp placed on the 1.62
   bus-stop models (not its 2022 copies of them); its people also wait at the 11 most common roadside shelters
   (1,081 of 2,098 on the map), laid out per shelter in `world/bus_stop_layouts.yaml`.
-- **Trains**: Realistic Train Lengths and Cip's Real Train Sounds, rebuilt on the 1.62 game files.
+- **Level-crossing sounds** from Cip's Real Train Sounds, per country, carried onto the 1.62 crossing models. The
+  trains themselves (lengths, sounds, headlights, extra Class 252) are DriveDogs AI Traffic Pack's since 1.11.0
+  (ADR-0001 amendment).
 - **From Sound Fixes Pack** (picked lines, `harvest_edits.py`): the garage-door sound (played from Sound Fixes
-  Pack itself, which loads below World), its locomotive headlights, and its extra Class 252 locomotives for Spain
-  and Portugal (with World's Class 252 sound and view distances).
+  Pack itself, which loads below World).
 - **Flashing green**: the last 3 s of green on 108 standard traffic-light models become the engine's `green_trans`
   state, and their 91 models get a `flare.traffic.green.trans` locator on every green lens, built like the base game's
   own flashing-green models. World owns this timing because the engine looks semaphore models up by unit id, so it
@@ -48,8 +49,8 @@ Current content (v1.10.0, ETS2 1.62.1.0, checked on 1.62.3.3):
   models, only where the road's look paints a line.
 
 Every game setting these mods change is carried as an edit of the current game files, never as an old whole copy,
-so what a game update adds keeps working. Decisions: [ADR-0001](docs/adr/ADR-0001-world-megapack.md) (megapack,
-trains), [ADR-0002](docs/adr/ADR-0002-world-graphics.md) (graphics, weather, brands),
+so what a game update adds keeps working. Decisions: [ADR-0001](docs/adr/ADR-0001-world-megapack.md) (megapack;
+trains moved to AI Traffic), [ADR-0002](docs/adr/ADR-0002-world-graphics.md) (graphics, weather, brands),
 [ADR-0003](docs/adr/ADR-0003-world-bus-stop-people.md) (bus-stop people),
 [ADR-0004](docs/adr/ADR-0004-world-base-data-fixes.md) (flashing-green timing, sign definitions, base-game data fixes),
 [ADR-0005](docs/adr/ADR-0005-world-flashing-green-locators.md) (flashing-green locators, night yellow blink),
@@ -62,13 +63,13 @@ trains), [ADR-0002](docs/adr/ADR-0002-world-graphics.md) (graphics, weather, bra
 
 1. Copy `output/local/drivedog_world_v<version>.scs` (one archive, ~16 GB) to `Documents/Euro Truck Simulator 2/mod/`.
 2. In the mod manager, place it **above** Sound Fixes Pack (needed for the garage-door sound: World points at its
-   sound files), any other train sound or length mod, and
+   sound files), any other traffic-light or level-crossing mod, and
    Daniel's Random Events Mod when it is loaded on its own (its patch models are the full 20 mm bump).
 3. Disable the mods it contains (Workshop subscriptions included): Weather_3.9, Asphalt_improved, grass_4.0_lite,
    tree_improved_4k, Beautiful Nature, Beautiful Water, Realistic Rain, Realistic Rain Reflections, Realistic Rain &
    Water & Thunder Sounds, DBM Road Signs & Markings 4K, DBM Vegetation, DBM Terrain Textures, DBM Guard Rails 4K,
-   DBM World & Buildings HD, DBM Water, DBM Road Textures, Real companies & gas stations, Busy Bus Stations, Realistic Train Lengths,
-   Real Train Sounds ETS2, Different lenses of traffic lights (2931835197), and any day/night or date mod (e.g.
+   DBM World & Buildings HD, DBM Water, DBM Road Textures, Real companies & gas stations, Busy Bus Stations,
+   Real Train Sounds ETS2 (its whole crossing files would hide World's traffic lights), Different lenses of traffic lights (2931835197), and any day/night or date mod (e.g.
    Workshop 1061306287).
 4. Remove the DriveDogs Better Flares Traffic Lights add-on (`BetterFlaresAddOns/TrafficLights`, deprecated): World
    carries everything it did.
@@ -91,7 +92,7 @@ texture definition (`.tobj`) is the base game's, among them four of the blended 
 reports `base-game .tobj added` for them).
 
 ```bash
-python tools/harvest_edits.py        # trains, crossing sounds, Sound Fixes Pack picks -> world/edits.yaml (rerun when traffic_light_timing.py changes its files)
+python tools/harvest_edits.py        # level-crossing sounds, Sound Fixes Pack's garage-door pick -> world/edits.yaml (rerun when traffic_light_timing.py changes its files)
 python tools/harvest_graphics.py     # graphics sources' game config -> world/graphics.yaml
 python tools/harvest_brands.py       # Real companies & gas stations' names/paint jobs -> world/brands.yaml, world/units/
 python tools/night_climate.py        # rain mix + night and dawn/dusk rain limits -> world/climate.yaml
@@ -138,7 +139,7 @@ asphalt-patch models, the lane-strip road templates and the patched source model
 
 | Path | Purpose |
 |---|---|
-| `megapack.yaml` | package identity, base game version, base-edit files, `references:` (Realistic Train Lengths, Sound Fixes Pack, Busy Bus Stations), one-archive cap |
+| `megapack.yaml` | package identity, base game version, base-edit files, `references:` (Sound Fixes Pack, Busy Bus Stations), one-archive cap |
 | `sources.yaml` | the 17 merged sources: layers, overrides, excludes (DBM's sign atlas/frame definitions must match the textures that win, see its comment) |
 | `resolutions.yaml` | per-path collision decisions (partly written by `rain_reflections.py` and `model_variants.py`) |
 | `world/*.yaml` | base-game edits: generated by the tools, except `environment.yaml` |
